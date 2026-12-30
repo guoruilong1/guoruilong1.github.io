@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello World - 郭瑞龙 的第一个AI开发网站</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #ecfdf5 100%);
+      color: #1e293b;
+    }
+
+    .card {
+      max-width: 640px;
+      width: 90%;
+      padding: 48px 40px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(30, 64, 175, 0.12);
+      border: 1px solid rgba(148, 197, 233, 0.4);
+    }
+
+    .emoji {
+      font-size: 56px;
+      line-height: 1;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    .highlight {
+      color: #0284c7;
+    }
+
+    .divider {
+      width: 64px;
+      height: 3px;
+      margin: 20px auto;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+    }
+
+    .time-label {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+
+    .server-time {
+      font-size: 34px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #0369a1;
+      background: #f0f9ff;
+      border-radius: 12px;
+      padding: 14px 24px;
+      display: inline-block;
+      min-width: 300px;
+      border: 1px solid #bae6fd;
+    }
+
+    .hint {
+      margin-top: 24px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="emoji">🚀</span>
+    <h1>Hello World！我是<span class="highlight">郭瑞龙</span>，我的第一个AI开发的网站</h1>
+    <div class="divider"></div>
+    <div class="time-label">当前时间</div>
+    <div class="server-time" id="serverTime">--</div>
+    <div class="hint">时间每秒自动刷新</div>
+  </div>
+
+  <script>
+    // 每秒刷新当前时间
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function refreshTime() {
+      const d = new Date();
+      document.getElementById('serverTime').textContent =
+        d.getFullYear() + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + ' ' +
+        pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    }
+    refreshTime();
+    setInterval(refreshTime, 1000);
+  </script>
+</body>
+</html>
